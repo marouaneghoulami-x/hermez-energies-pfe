@@ -1,0 +1,49 @@
+# On every push to main (or with the "Run workflow" button): fresh Postgres, tests, pipeline,
+# then the dashboard is published on GitHub Pages. Free for a public repo.
+# Before the first run: Settings -> Secrets and variables -> Actions -> add POSTGRES_USER and POSTGRES_PASSWORD
+# (letters and digits only). Secrets never appear in the code or in the logs.
+name: pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          POSTGRES_DB: hermez
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://${{ secrets.POSTGRES_USER }}:${{ secrets.POSTGRES_PASSWORD }}@localhost:5432/hermez
+    defaults:
+      run:
+        working-directory: lab
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest
+      - run: python run_pipeline.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: lab/site
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,6 @@
+# Streamlit settings, read when you run "streamlit run" from the lab/ folder.
+[server]
+headless = true            # no "Welcome to Streamlit, enter your email" question: the server starts at once
+
+[browser]
+gatherUsageStats = false

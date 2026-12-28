@@ -1,0 +1,23 @@
+# Two containers: "app" (where you code, Python 3.12) and "db" (Postgres 16).
+# network_mode: service:db  ->  Postgres is reachable on localhost:5432 from the app container.
+# User and password come from .devcontainer/.env (random, created by init-secrets.sh, never committed).
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/python:3.12
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    network_mode: service:db
+    env_file: .env          # gives DATABASE_URL to your terminal
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    env_file: .env          # POSTGRES_USER, POSTGRES_PASSWORD
+    environment:
+      POSTGRES_DB: hermez
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

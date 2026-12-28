@@ -1,0 +1,3 @@
+# Keep Linux line endings for scripts that run in Codespaces, even when the repo is cloned on Windows
+* text=auto
+*.sh text eol=lf

@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Secrets: the random Postgres password of your codespace (created by .devcontainer/init-secrets.sh)
+.devcontainer/.env
+.env
+
+# Exported CSV: produced by the pipeline, not committed (the 4 source files in lab/data/incoming/ ARE committed)
+lab/site/data/

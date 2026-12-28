@@ -1,0 +1,31 @@
+{
+  "name": "Hermez Energies (Python + Postgres)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "initializeCommand": "bash .devcontainer/init-secrets.sh",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [8501, 8000],
+  "portsAttributes": {
+    "8501": { "label": "Streamlit (dev)" },
+    "8000": { "label": "Static site (GitHub Pages preview)" }
+  },
+  "postCreateCommand": "pip install --user -r lab/requirements.txt",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "mtxr.sqltools", "mtxr.sqltools-driver-pg"],
+      "settings": {
+        "sqltools.connections": [
+          {
+            "name": "hermez (Codespaces)",
+            "driver": "PostgreSQL",
+            "server": "localhost",
+            "port": 5432,
+            "database": "hermez",
+            "username": "hermez",
+            "askForPassword": true
+          }
+        ]
+      }
+    }
+  }
+}
